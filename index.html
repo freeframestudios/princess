@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Princess Love Meter ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-deep: #ff4fa3;
+    --pink: #ff85c1;
+    --pink-soft: #ffc7e1;
+    --pink-bg: #ffe4f1;
+    --gold: #ffd86b;
+    --white: #fff8fc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+  }
+  body {
+    background:
+      radial-gradient(circle at 20% 10%, #ffd6ec 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, #ffc0e0 0%, transparent 40%),
+      linear-gradient(135deg, #ffe9f4 0%, #ffd1ec 50%, #ffc0e0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+  }
+
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: floatUp 8s linear infinite;
+    z-index: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg);    opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    border: 4px solid var(--pink);
+    border-radius: 32px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow:
+      0 0 0 6px var(--pink-soft),
+      0 20px 60px rgba(255, 79, 163, 0.35);
+    text-align: center;
+  }
+
+  .crown {
+    font-size: 56px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 0 rgba(255, 79, 163, 0.3));
+    animation: bob 3s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-6px) rotate(3deg); }
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--pink-deep);
+    font-size: 44px;
+    margin: 8px 0 4px;
+    text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--pink-soft);
+  }
+  .subtitle {
+    color: #c2266b;
+    font-weight: 700;
+    margin: 0 0 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .meter-wrap {
+    background: var(--pink-bg);
+    border: 3px solid var(--pink);
+    border-radius: 999px;
+    padding: 6px;
+    margin: 12px 0 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .meter {
+    height: 28px;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffb6da 0%, #ff4fa3 50%, #ff1f86 100%);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.6);
+    transition: width 0.4s cubic-bezier(.2,.9,.3,1.4);
+    position: relative;
+  }
+  .meter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.25) 0 8px,
+      transparent 8px 16px
+    );
+    border-radius: 999px;
+    animation: stripes 2s linear infinite;
+  }
+  @keyframes stripes {
+    from { background-position: 0 0; }
+    to   { background-position: 32px 0; }
+  }
+
+  .meter-label {
+    font-weight: 700;
+    color: var(--pink-deep);
+    margin-bottom: 18px;
+    font-size: 18px;
+  }
+  .level-text {
+    min-height: 28px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: #b81f70;
+    margin: 4px 0 18px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  button {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--pink) 0%, var(--pink-deep) 100%);
+    border: 3px solid #fff;
+    box-shadow:
+      0 0 0 3px var(--pink-deep),
+      0 6px 0 #c2266b,
+      0 10px 20px rgba(255, 79, 163, 0.4);
+    border-radius: 18px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    user-select: none;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 0 0 3px var(--pink-deep),
+      0 2px 0 #c2266b,
+      0 4px 8px rgba(255, 79, 163, 0.4);
+  }
+  button.big {
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, #ffe27a 0%, var(--gold) 100%);
+    color: #8a4b00;
+    box-shadow:
+      0 0 0 3px #d99c00,
+      0 6px 0 #a87600,
+      0 10px 20px rgba(255, 200, 0, 0.5);
+    font-size: 18px;
+  }
+  button.reset {
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, #ffd6ec 0%, #ffb1d8 100%);
+    color: #a01a5e;
+    box-shadow:
+      0 0 0 3px #ff85c1,
+      0 4px 0 #c2266b,
+      0 8px 14px rgba(255, 133, 193, 0.4);
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .floating {
+    position: fixed;
+    pointer-events: none;
+    font-size: 28px;
+    z-index: 999;
+    animation: floatHeart 1.2s ease-out forwards;
+  }
+  @keyframes floatHeart {
+    0%   { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+    100% { transform: translate(-50%, -120px) scale(1.4); opacity: 0; }
+  }
+
+  .footer {
+    margin-top: 18px;
+    color: #c2266b;
+    font-size: 13px;
+  }
+
+  body.max-love {
+    animation: rainbow 2s ease-in-out infinite alternate;
+  }
+  @keyframes rainbow {
+    from { filter: hue-rotate(0deg); }
+    to   { filter: hue-rotate(40deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="crown">👑</div>
+  <h1>My Princess Love-O-Meter</h1>
+  <div class="subtitle">♡ press buttons to show your love ♡</div>
+
+  <div class="meter-label">Love Level: <span id="percent">0</span>%</div>
+  <div class="meter-wrap">
+    <div class="meter" id="meter"></div>
+  </div>
+  <div class="level-text" id="levelText">just getting started…</div>
+
+  <div class="buttons">
+    <button data-amt="3" data-emoji="💖">💖 Send Hearts</button>
+    <button data-amt="5" data-emoji="🌹">🌹 Give Roses</button>
+    <button data-amt="7" data-emoji="💋">💋 Blow a Kiss</button>
+    <button data-amt="10" data-emoji="💍">💍 Sweet Promise</button>
+    <button class="big" data-amt="20" data-emoji="✨">✨ Tell Her She's the One ✨</button>
+    <button class="reset" id="resetBtn">reset</button>
+  </div>
+
+  <div class="footer">made with 💕 for your princess</div>
+</div>
+
+<script>
+  const meter      = document.getElementById('meter');
+  const percentEl  = document.getElementById('percent');
+  const levelText  = document.getElementById('levelText');
+  const resetBtn   = document.getElementById('resetBtn');
+  let love = 0;
+
+  const levels = [
+    { at:   0, msg: "just getting started…" },
+    { at:  10, msg: "she's smiling 🥰" },
+    { at:  25, msg: "her heart is fluttering 💓" },
+    { at:  45, msg: "she's blushing pink 😊" },
+    { at:  65, msg: "she's twirling around 💃" },
+    { at:  80, msg: "she's head over heels 👑💖" },
+    { at:  95, msg: "true love forever ♡" },
+    { at: 100, msg: "💞 MAXIMUM PRINCESS LOVE 💞" },
+  ];
+
+  function updateLevelText() {
+    let current = levels[0].msg;
+    for (const lv of levels) if (love >= lv.at) current = lv.msg;
+    levelText.textContent = current;
+  }
+
+  function spawnFloater(emoji, x, y) {
+    const f = document.createElement('div');
+    f.className = 'floating';
+    f.textContent = emoji;
+    f.style.left = x + 'px';
+    f.style.top  = y + 'px';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1200);
+  }
+
+  function celebrate() {
+    document.body.classList.add('max-love');
+    const emojis = ['💖','👑','🌸','✨','💕','🌹','💞'];
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        spawnFloater(
+          emojis[Math.floor(Math.random() * emojis.length)],
+          Math.random() * window.innerWidth,
+          window.innerHeight - 20
+        );
+      }, i * 80);
+    }
+  }
+
+  function setLove(v) {
+    love = Math.max(0, Math.min(100, v));
+    meter.style.width = love + '%';
+    percentEl.textContent = Math.round(love);
+    updateLevelText();
+    if (love >= 100) celebrate();
+    else document.body.classList.remove('max-love');
+  }
+
+  document.querySelectorAll('button[data-amt]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const amt   = parseFloat(btn.dataset.amt);
+      const emoji = btn.dataset.emoji || '💖';
+      setLove(love + amt);
+      const rect = btn.getBoundingClientRect();
+      spawnFloater(emoji, rect.left + rect.width / 2, rect.top);
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    setLove(0);
+    document.body.classList.remove('max-love');
+  });
+
+  const sparkleChars = ['✨','💖','🌸','♡','⭐'];
+  setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.bottom = '-30px';
+    s.style.animationDuration = (6 + Math.random() * 6) + 's';
+    s.style.fontSize = (14 + Math.random() * 18) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 12000);
+  }, 600);
+</script>
+
+</body>
+</html>
